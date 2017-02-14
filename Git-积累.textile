@@ -6,10 +6,6 @@ git reset --hard HEAD //恢复所有被修改的，或者被删除的文件
 或者组合使用
 git clean -df; git reset --hard HEAD
 
-
-
-
-
 命令速查表
 
 1、常用的Git命令
@@ -194,4 +190,3 @@ git whatchanged	显示提交历史及每次提交的改动
 git-mergetool–lib	包含于其他脚本中，提供合并/差异比较工具的选择和执行
 git-parse-remote	包含于其他脚本中，提供操作远程版本库的函数
 git-sh-setup	包含于其他脚本中，提供 shell 编程的函数库
-
