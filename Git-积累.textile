@@ -4,7 +4,7 @@
 git clean -df //清除所有新增文件或者文件夹
 git reset --hard HEAD //恢复所有被修改的，或者被删除的文件
 或者组合使用
-git clean -df; git reset --hard HEAD
+git clean -df; git reset --hard HEAD ; git pull; exit
 
 命令速查表
 
