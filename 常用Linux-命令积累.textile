@@ -1,0 +1,2 @@
+1，在当前目录及其子目录下所有文件中搜索关键词“GetProcAddress”
+find ./ –type f |xargs grep "GetProcAddress"
