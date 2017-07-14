@@ -5,6 +5,9 @@ git clean -df //清除所有新增文件或者文件夹
 git reset --hard HEAD //恢复所有被修改的，或者被删除的文件
 或者组合使用
 git clean -df; git reset --hard HEAD ; git pull; exit
+git format-patch -1或者git format-patch HEAD^ //将最新提交的更新和上一次提交的更新做一个patch
+git am -3 0001-WarningModule.patch //应用刚才做成的patch
+
 
 命令速查表
 
