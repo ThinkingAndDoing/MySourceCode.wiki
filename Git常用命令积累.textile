@@ -1,12 +1,35 @@
+【git ssh配置】
 
-代码提交步骤
+1、设置Git的user name和email：(如果是第一次的话)
+$ git config --global user.name "humingx"
+$ git config --global user.email "humingx@yeah.net"
+2、生成密钥
+$ ssh-keygen -t rsa -C "humingx@yeah.net"
+连续3个回车。如果不需要密码的话。
+最后得到了两个文件：id_rsa和id_rsa.pub。
+3、添加密钥到ssh-agent
+确保 ssh-agent 是可用的。ssh-agent是一种控制用来保存公钥身份验证所使用的私钥的程序，其实ssh-agent就是一个密钥管理器，运行ssh-agent以后，使用ssh-add将私钥交给ssh-agent保管，其他程序需要身份验证的时候可以将验证申请交给ssh-agent来完成整个认证过程。# start the ssh-agent in the background
+$ eval "$(ssh-agent -s)"
+Agent pid 59566
+添加生成的 SSH key 到 ssh-agent。
+$ ssh-add ~/.ssh/id_rsa
+4、登陆Github, 添加 ssh 。
+把id_rsa.pub文件里的内容复制到Setting -> SSH Key
+5、测试：
+$ ssh -T git@github.com
+选择 yes
+Hi humingx! You've successfully authenticated, but GitHub does not provide shell access.
+如果看到Hi后面是你的用户名，就说明成功了。
+6、从远程服务器git@github.com:ThinkingAndDoing/MySourceCode.git下载代码到本地
+git clone git@github.com:ThinkingAndDoing/MySourceCode.git
+
+	
+【代码提交步骤】
 1. git add .
-2. git commit -m "add the comments" 若要修改comments，使用git commit --amend
+2. git commit -m “add the comments” 若要修改comments，使用git commit —amend
 3. git push origin localbranch:remotebranch
 
-
-
-git clean & git reset 清空本地更改
+【git clean & git reset 清空本地更改】
 
 1，清除所有新增文件或者文件夹
 git clean -df
@@ -15,15 +38,10 @@ git reset —hard HEAD
 3，回到当前分支最新状态
 git clean -df; git reset —hard HEAD ; git pull; exit
 
-
-
-
-
-
-git branch 分支管理
+【git branch 分支管理】
 
 1，删除远程的test分支
-git push origin --delete test
+git push origin —delete test
 2，拉取远程分支origin/Python并创建本地分支PythonLocal
 git checkout -b PythonLocal origin/Python
 3，删除本地分支test
@@ -31,18 +49,12 @@ git branch -d test
 4，显示所有本地和远程分支
 git branch -a
 
-
-
-
-git push 代码提交
+【git push 代码提交】
 
 1，将本地分支PythonLocal的更改推送到远程分支Python，若本地分支与远程分支同名，直接git push即可
 git push origin PythonLocal:Python
 
-
-
-
-git format-patch
+【git format-patch】
 
 1，将最新提交的更新和上一次提交的更新做一个patch
 git format-patch -1或者git format-patch HEAD^
@@ -51,4 +63,9 @@ git am -3 0001-WarningModule.patch
 3，列出所有Commit中包含"WarningModule"的版本
 git log | grep -A 2 -B 4 -i WarningModule > log.txt
 
+
+【git clone 从远程Git服务器下载代码】
+
+1，从远程服务器git@github.com:ThinkingAndDoing/MySourceCode.git下载代码到本地
+git clone git@github.com:ThinkingAndDoing/MySourceCode.git
 
