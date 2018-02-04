@@ -1,0 +1,54 @@
+
+代码提交步骤
+1. git add .
+2. git commit -m "add the comments" 若要修改comments，使用git commit --amend
+3. git push origin localbranch:remotebranch
+
+
+
+git clean & git reset 清空本地更改
+
+1，清除所有新增文件或者文件夹
+git clean -df
+2，恢复所有被修改的，或者被删除的文件
+git reset —hard HEAD
+3，回到当前分支最新状态
+git clean -df; git reset —hard HEAD ; git pull; exit
+
+
+
+
+
+
+git branch 分支管理
+
+1，删除远程的test分支
+git push origin --delete test
+2，拉取远程分支origin/Python并创建本地分支PythonLocal
+git checkout -b PythonLocal origin/Python
+3，删除本地分支test
+git branch -d test
+4，显示所有本地和远程分支
+git branch -a
+
+
+
+
+git push 代码提交
+
+1，将本地分支PythonLocal的更改推送到远程分支Python，若本地分支与远程分支同名，直接git push即可
+git push origin PythonLocal:Python
+
+
+
+
+git format-patch
+
+1，将最新提交的更新和上一次提交的更新做一个patch
+git format-patch -1或者git format-patch HEAD^
+2，应用刚才做成的patch
+git am -3 0001-WarningModule.patch
+3，列出所有Commit中包含"WarningModule"的版本
+git log | grep -A 2 -B 4 -i WarningModule > log.txt
+
+
