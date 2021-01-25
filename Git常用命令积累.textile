@@ -1,10 +1,10 @@
 【git ssh配置】
 
-1、设置Git的user name和email：(如果是第一次的话)
-$ git config --global user.name "humingx"
-$ git config --global user.email "humingx@yeah.net"
+1、设置Git的user name和email：(如果是第一次的话)（git config --global -l可以查看当前所有配置）
+$ git config --global user.name "xxx"
+$ git config --global user.email "xxx@yeah.net"
 2、生成密钥
-$ ssh-keygen -t rsa -C "humingx@yeah.net"
+$ ssh-keygen -t rsa -C "xxx@yeah.net"
 连续3个回车。如果不需要密码的话。
 最后得到了两个文件：id_rsa和id_rsa.pub。
 3、添加密钥到ssh-agent
@@ -18,7 +18,7 @@ $ ssh-add ~/.ssh/id_rsa
 5、测试：
 $ ssh -T git@github.com
 选择 yes
-Hi humingx! You've successfully authenticated, but GitHub does not provide shell access.
+Hi xxx! You've successfully authenticated, but GitHub does not provide shell access.
 如果看到Hi后面是你的用户名，就说明成功了。
 6、从远程服务器git@github.com:ThinkingAndDoing/MySourceCode.git下载代码到本地
 git clone git@github.com:ThinkingAndDoing/MySourceCode.git
