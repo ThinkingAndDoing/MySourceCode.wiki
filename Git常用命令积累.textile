@@ -6,15 +6,15 @@ $ git config --global user.email "xxx@yeah.net"
 2、生成密钥
 $ ssh-keygen -t ed25519 -C "xxx@yeah.net"
 连续3个回车。如果不需要密码的话。
-最后得到了两个文件：id_rsa和id_rsa.pub。
+最后得到了两个文件：id_ed25519和id_ed25519.pub。
 3、添加密钥到ssh-agent
 确保 ssh-agent 是可用的。ssh-agent是一种控制用来保存公钥身份验证所使用的私钥的程序，其实ssh-agent就是一个密钥管理器，运行ssh-agent以后，使用ssh-add将私钥交给ssh-agent保管，其他程序需要身份验证的时候可以将验证申请交给ssh-agent来完成整个认证过程。# start the ssh-agent in the background
 $ eval `ssh-agent -s` 或者 eval "$(ssh-agent -s)"
 Agent pid 59566
 添加生成的 SSH key 到 ssh-agent。
-$ ssh-add ~/.ssh/id_rsa
+$ ssh-add ~/.ssh/id_ed25519
 4、登陆Github, 添加 ssh 。
-把id_rsa.pub文件里的内容复制到Setting -> SSH Key
+把id_ed25519.pub文件里的内容复制到Setting -> SSH Key
 5、测试：
 $ ssh -T git@github.com
 选择 yes
