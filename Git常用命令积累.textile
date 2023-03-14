@@ -4,7 +4,7 @@
 $ git config --global user.name "xxx"
 $ git config --global user.email "xxx@yeah.net"
 2、生成密钥
-$ ssh-keygen -t rsa -C "xxx@yeah.net"
+$ ssh-keygen -t ed25519 -C "xxx@yeah.net"
 连续3个回车。如果不需要密码的话。
 最后得到了两个文件：id_rsa和id_rsa.pub。
 3、添加密钥到ssh-agent
