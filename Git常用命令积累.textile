@@ -1,3 +1,20 @@
+ssh认证
+如果使用公钥认证机制，客户端A需要将自己生成的公钥(~/.ssh/id_rsa.pub)发送到服务端B的~/.ssh/authorized_keys文件中。当进行公钥认证时，客户端将告诉服务端要使用哪个密钥对，并告诉服务端它已经访问过密钥对的私钥部分~/.ssh/id_rsa(客户端从自己的私钥中推导，或者从私钥同目录下读取公钥，计算公钥指纹后发送给服务端。所以有些版本的ssh不要求存在公钥文件，有些版本的ssh则要求私钥和公钥同时存在且在同目录下)，然后服务端将检测密钥对的公钥部分，判断该客户端是否允许通过认证。
+
+ssh认证的过程其实是客户端(ssh命令端)读取自己的私钥并推导出指纹发送给服务端(sshd端)，服务端也使用自己保存的公钥推导出指纹进行对比，如果指纹相同说明服务端的公钥和客户端的私钥是配对的。
+
+如下是公钥、私钥的指纹计算方式：
+$ ssh-keygen -l -f ~/.ssh/id_rsa
+2048 SHA256:txmk0GlzDkBT4A7AdIOeTccbAEJFeTO65Kbq7LMF21Mnxxx@mail.com (RSA)
+$ ssh-keygen -l -f ~/.ssh/id_rsa.pub
+2048 SHA256:txmk0GlzDkBT4A7AdIOeTccbAEJFeTO65Kbq7LMF21Mnxxx@mail.com (RSA)
+
+$ ssh-agent
+SSH_AUTH_SOCK=/tmp/ssh-GiORRAqMXEFt/agent.28161; export SSH_AUTH_SOCK;
+SSH_AGENT_PID=28162; export SSH_AGENT_PID;
+echo Agent pid 28162;
+输出结果中明确说明了导出了几个环境变量，同时也可以知道ssh-agent使用Unix Domain 套接字的方式监听在本机上以及其pid为28162。到时候可以直接使用kill 28162杀掉这个进程，更直接的方式是使用ssh-agent -k，它会根据当前的环境变量SSH_AGE T_PID来杀进程。
+
 【git ssh配置】
 
 1、设置Git的user name和email：(如果是第一次的话)（git config --global -l可以查看当前所有配置）
